@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>灵感工厂 ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, #7c3aed20, transparent 30%),
+        radial-gradient(circle at bottom right, #8b5cf620, transparent 30%),
+        #f5f3ff;
+      color: #111827;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 46px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #6b7280;
+      font-size: 18px;
+    }
+
+    .nav-btn {
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid #8b5cf6;
+      color: #7c3aed;
+      background: white;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 600;
+    }
+
+    .nav-btn:hover {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 32px;
+      padding: 35px;
+      box-shadow: 0 10px 40px rgba(124, 58, 237, 0.08);
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .small-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      border-radius: 24px;
+      border: 2px solid #e5e7eb;
+      padding: 24px;
+      font-size: 18px;
+      resize: none;
+      outline: none;
+      background: white;
+      transition: 0.25s;
+      margin-bottom: 30px;
+    }
+
+    textarea:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.1);
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .tag {
+      padding: 14px 24px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 600;
+    }
+
+    .tag:hover {
+      background: #8b5cf6;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .tag.active {
+      background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+      color: white;
+      border: none;
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 22px;
+      border: none;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 15px 30px rgba(124, 58, 237, 0.25);
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+    }
+
+    .result-section {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid #f3f4f6;
+      transition: 0.25s;
+    }
+
+    .result-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #7c3aed;
+    }
+
+    .result-content {
+      line-height: 1.9;
+      color: #374151;
+      font-size: 16px;
+      min-height: 120px;
+    }
+
+    .copy-btn {
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #111827;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9ca3af;
+      margin-top: 50px;
+      font-size: 14px;
+    }
+
+    @media(max-width:768px) {
+
+      body {
+        padding: 20px;
+      }
+
+      .logo {
+        font-size: 34px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      textarea {
+        height: 150px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="navbar">
+
+      <div>
+        <div class="logo">灵感工厂 ✨</div>
+        <div class="subtitle">
+          把一个情绪，变成完整短视频内容
+        </div>
+      </div>
+
+      <button class="nav-btn">
+        使用说明
+      </button>
+
+    </div>
+
+    <div class="main-grid">
+
+      <div class="glass-card">
+
+        <div class="section-title">
+          输入你的主题 / 情绪
+        </div>
+
+        <textarea id="ideaInput"
+          placeholder="例如：毕业后大家走散、热恋期等消息、成年后越来越孤独..."></textarea>
+
+        <div class="small-title">
+          选择风格
+        </div>
+
+        <div class="tag-group">
+
+          <div class="tag active">后劲催泪</div>
+          <div class="tag">温柔治愈</div>
+          <div class="tag">轻松搞笑</div>
+          <div class="tag">青春感</div>
+          <div class="tag">孤独感</div>
+          <div class="tag">动画风</div>
+
+        </div>
+
+        <div class="small-title">
+          选择平台
+        </div>
+
+        <div class="tag-group">
+
+          <div class="tag active">小红书</div>
+          <div class="tag">TikTok</div>
+          <div class="tag">Reels</div>
+          <div class="tag">Shorts</div>
+
+        </div>
+
+        <button class="generate-btn" onclick="generateContent()">
+          生成灵感 ✨
+        </button>
+
+      </div>
+
+      <div class="glass-card result-section" id="resultSection">
+
+        <div class="section-title">
+          生成结果 ✨
+        </div>
+
+        <div class="result-grid">
+
+          <div class="result-card">
+
+            <div class="result-title">
+              Hook（前3秒）
+            </div>
+
+            <div class="result-content" id="hookContent"></div>
+
+            <button class="copy-btn" onclick="copyText('hookContent')">
+              复制
+            </button>
+
+          </div>
+
+          <div class="result-card">
+
+            <div class="result-title">
+              分镜脚本
+            </div>
+
+            <div class="result-content" id="storyContent"></div>
+
+            <button class="copy-btn" onclick="copyText('storyContent')">
+              复制
+            </button>
+
+          </div>
+
+          <div class="result-card">
+
+            <div class="result-title">
+              小红书标题
+            </div>
+
+            <div class="result-content" id="titleContent"></div>
+
+            <button class="copy-btn" onclick="copyText('titleContent')">
+              复制
+            </button>
+
+          </div>
+
+          <div class="result-card">
+
+            <div class="result-title">
+              Description
+            </div>
+
+            <div class="result-content" id="descContent"></div>
+
+            <button class="copy-btn" onclick="copyText('descContent')">
+              复制
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      灵感工厂 MVP © 2026
+    </div>
+
+  </div>
+
+  <script>
+
+    const tags = document.querySelectorAll(".tag");
+
+    tags.forEach(tag => {
+
+      tag.addEventListener("click", () => {
+
+        if (
+          tag.parentElement.previousElementSibling.innerText.includes("风格")
+        ) {
+
+          tag.parentElement.querySelectorAll(".tag")
+            .forEach(t => t.classList.remove("active"));
+
+        }
+
+        if (
+          tag.parentElement.previousElementSibling.innerText.includes("平台")
+        ) {
+
+          tag.parentElement.querySelectorAll(".tag")
+            .forEach(t => t.classList.remove("active"));
+
+        }
+
+        tag.classList.add("active");
+
+      });
+
+    });
+
+    function generateContent() {
+
+      const input = document.getElementById("ideaInput").value;
+
+      if (input.trim() === "") {
+
+        alert("请输入主题 / 情绪 ✨");
+        return;
+
+      }
+
+      document.getElementById("resultSection").style.display = "block";
+
+      document.getElementById("hookContent").innerHTML =
+        `
+      “原来有些人，
+      真的会在某一天突然离开你的生活。”
+      `;
+
+      document.getElementById("storyContent").innerHTML =
+        `
+      镜头1：以前一起聊天的画面<br><br>
+
+      镜头2：聊天群越来越安静<br><br>
+
+      镜头3：大家开始忙自己的生活<br><br>
+
+      镜头4：偶然翻到以前照片<br><br>
+
+      镜头5：一个人安静看窗外
+      `;
+
+      document.getElementById("titleContent").innerHTML =
+        `
+      后来才发现，
+      我们已经没有下个学期了。
+      `;
+
+      document.getElementById("descContent").innerHTML =
+        `
+      有些人不是不联系了，<br>
+      只是长大后，大家都在忙着生活。<br><br>
+
+      #友情 #后劲 #毕业 #情绪短片 #小红书剧情
+      `;
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
+
+    }
+
+    function copyText(id) {
+
+      const text =
+        document.getElementById(id).innerText;
+
+      navigator.clipboard.writeText(text);
+
+      alert("已复制 ✨");
+
+    }
+
+  </script>
+
+</body>
+
+</html>
